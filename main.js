@@ -13,8 +13,15 @@ const path = require('path');
 const https = require('https');
 const { CaptchalaClient } = require('@captcha-la/electron');
 
-const DEMO_APP_KEY = 'demo_app';
-const DEMO_API_SERVER = 'demo-v1.captcha.la';
+// ── Fill these in before running ──────────────────────────────────────
+// Your app key from https://dash.captcha.la
+const APP_KEY = '';
+// Base URL (https://...) of YOUR backend that issues the server_token and
+// validates the pass_token (see https://captcha.la/docs). The two endpoints used
+// below (/demo/issue-captcha-token, /demo/validate-pass-token) are examples —
+// point them at whatever your backend exposes.
+const BACKEND_URL = '';
+// Your business user ID — in a real app this comes from the signed-in session.
 const DEMO_UID = 'demo-user-12345';
 
 // ── Helper: HTTPS GET ─────────────────────────────────────────────────
@@ -55,11 +62,11 @@ function httpsPost(url, body) {
   });
 }
 
-// ── Fetch server_token from demo backend ──────────────────────────────
+// ── Fetch server_token from your backend ──────────────────────────────
 
 async function fetchServerToken(action) {
   try {
-    const url = `https://${DEMO_API_SERVER}/demo/issue-captcha-token?app_key=${DEMO_APP_KEY}&action=${action}&uid=${DEMO_UID}`;
+    const url = `${BACKEND_URL}/demo/issue-captcha-token?app_key=${APP_KEY}&action=${action}&uid=${DEMO_UID}`;
     const res = await httpsGet(url);
     return res?.data?.server_token || null;
   } catch {
@@ -67,12 +74,12 @@ async function fetchServerToken(action) {
   }
 }
 
-// ── Validate pass_token with demo backend ─────────────────────────────
+// ── Validate pass_token with your backend ─────────────────────────────
 
 async function validatePassToken(passToken) {
   try {
-    const url = `https://${DEMO_API_SERVER}/demo/validate-pass-token`;
-    const body = `app_key=${DEMO_APP_KEY}&pass_token=${encodeURIComponent(passToken)}&expected_uid=${DEMO_UID}`;
+    const url = `${BACKEND_URL}/demo/validate-pass-token`;
+    const body = `app_key=${APP_KEY}&pass_token=${encodeURIComponent(passToken)}&expected_uid=${DEMO_UID}`;
     const res = await httpsPost(url, body);
     return res?.data || null;
   } catch (e) {
@@ -93,6 +100,10 @@ ipcMain.handle('get-sdk-info', () => {
 ipcMain.handle('verify', async (event, options) => {
   const { action, lang, theme } = options;
 
+  if (!APP_KEY || !BACKEND_URL) {
+    return { success: false, error: 'Set APP_KEY and BACKEND_URL in main.js first (get an app key at https://dash.captcha.la).' };
+  }
+
   // 1. Fetch server_token
   const serverToken = await fetchServerToken(action);
 
@@ -103,7 +114,7 @@ ipcMain.handle('verify', async (event, options) => {
   }
 
   currentClient = new CaptchalaClient({
-    appKey: DEMO_APP_KEY,
+    appKey: APP_KEY,
     serverToken,
     action,
     lang,

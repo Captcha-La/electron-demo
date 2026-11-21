@@ -41,6 +41,7 @@
   <div class="row">
     <label>Theme</label>
     <select id="theme">
+      <option value="auto" selected>Auto (system)</option>
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>
@@ -85,7 +86,6 @@
           appendLog('[SUCCESS]');
           appendLog('  pass_token   : ' + res.result.passToken);
           appendLog('  challenge_id : ' + res.result.challengeId);
-          appendLog('  ttl          : ' + res.result.ttl + 's');
           appendLog('  is_offline   : ' + res.result.isOffline);
           if (res.validation) {
             appendLog('  valid        : ' + (res.validation.valid || false));
