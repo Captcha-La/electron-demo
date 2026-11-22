@@ -127,6 +127,10 @@ ipcMain.handle('verify', async (event, options) => {
     onFail: (err) => {
       event.sender.send('captcha-status', `Fail (recoverable): ${err.code}`);
     },
+    onExpired: () => {
+      // The pass token can no longer be submitted: ask the user to verify again.
+      event.sender.send('captcha-status', 'Verification expired, please verify again');
+    },
   });
 
   try {
