@@ -1,14 +1,14 @@
 # Captchala Electron Demo
 
 A minimal Electron app showing how to integrate the
-[`@captchala/electron`](https://www.npmjs.com/package/@captchala/electron) SDK.
+[`@captcha-la/electron`](https://www.npmjs.com/package/@captcha-la/electron) SDK.
 
 ## Links
 
 - Website: <https://captcha.la>
 - Dashboard: <https://dash.captcha.la>
-- Electron SDK docs: <https://captcha.la/docs/sdk/electron>
-- All SDK docs: <https://captcha.la/docs>
+- Electron SDK docs: <https://docs.captcha.la/sdk/electron>
+- All SDK docs: <https://docs.captcha.la>
 - Support: <support@captcha.la>
 
 ## Run

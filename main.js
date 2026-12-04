@@ -17,7 +17,7 @@ const { CaptchalaClient } = require('@captcha-la/electron');
 // Your app key from https://dash.captcha.la
 const APP_KEY = '';
 // Base URL (https://...) of YOUR backend that issues the server_token and
-// validates the pass_token (see https://captcha.la/docs). The two endpoints used
+// validates the pass_token (see https://docs.captcha.la). The two endpoints used
 // below (/demo/issue-captcha-token, /demo/validate-pass-token) are examples —
 // point them at whatever your backend exposes.
 const BACKEND_URL = '';
